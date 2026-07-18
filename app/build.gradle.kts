@@ -8,12 +8,8 @@ plugins {
 }
 
 android {
-    namespace = "com.example.Aquafit"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    namespace = "com.shreyansh.aquafit"
+    compileSdk = 37
 
     val localProperties = Properties()
     val localPropertiesFile = rootProject.file("local.properties")
@@ -22,10 +18,10 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.Aquafit"
+        applicationId = "com.shreyansh.aquafit"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
+        versionCode = 5
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -52,15 +48,15 @@ android {
 }
 
 dependencies {
-    implementation("androidx.core:core-splashscreen:1.0.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
-    implementation("androidx.room:room-runtime:2.7.2")
-    implementation("androidx.room:room-ktx:2.7.2")
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
-    ksp("androidx.room:room-compiler:2.7.2")
-
-    implementation("androidx.work:work-runtime-ktx:2.10.0")
-    implementation("androidx.navigation:navigation-compose:2.8.9")
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.navigation.compose)
+    
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
